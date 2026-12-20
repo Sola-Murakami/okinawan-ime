@@ -1,5 +1,65 @@
 # Development Log
 
+## December 20, 2026 — Candidate extraction and language model training
+
+### Reading normalization
+
+Following the comparison of dictionary and corpus readings, I implemented a normalization system to accommodate differences in Okinawan orthography.
+
+The system expands long vowel marks and generates alternative lookup keys for different kana representations of Okinawan sounds.
+
+For example:
+
+- めー → めえ
+- みづぃ → みじ
+- がっこう and がっこー share a lookup key.
+
+Original readings are preserved because some normalization rules may collapse meaningful phonological distinctions.
+
+### Corpus-derived candidates
+
+I extracted reading–writing pairs from pronunciation annotations in Higa's blog and incorporated previously unknown pairs into the dictionary.
+
+Rather than requiring a minimum frequency, I retained single observations as potential conversion candidates.
+
+Each candidate is associated with its observed frequency, number of source articles, and normalization keys. Source URLs are also retained as evidence.
+
+### Character language model
+
+I trained a character-level n-gram language model on naturally occurring Okinawan text.
+
+The model uses unigram, bigram, and trigram probabilities with interpolated backoff, allowing less frequently observed sequences to borrow statistical information from shorter contexts.
+
+Candidate ranking incorporates:
+
+- Character sequence probability
+- Observed candidate frequency
+- Reading match type
+- Candidate-specific conversion cost
+
+### Evaluation
+
+After deduplication, I reserved 10% of the corpus articles for evaluation.
+
+The evaluation compares:
+
+- Exact dictionary coverage
+- Coverage after long vowel normalization
+- Coverage using alternative reading keys
+- Coverage after adding corpus-derived candidates
+- Language model prediction loss
+- First-suggestion accuracy with and without candidate frequency
+
+These results remain exploratory because the normalization rules were developed through earlier inspection of the full corpus.
+
+### Model export
+
+The notebook exports a reusable model containing the candidate dictionary, character n-gram counts, corpus evidence, evaluation results, and source attribution.
+
+### Notebook
+
+- [IME training](notebooks/05_train_ime.ipynb)
+
 ## December 20, 2026 — Reading comparison
 
 ### Orthographic variation
