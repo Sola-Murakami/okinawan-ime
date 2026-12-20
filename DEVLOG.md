@@ -1,5 +1,23 @@
 # Development Log
 
+## December 20, 2026 — Reading comparison
+
+### Orthographic variation
+
+I compared the readings extracted from Higa's annotated Okinawan text against the original OMOLO dictionary.
+
+The comparison revealed differences in spelling conventions, including long vowel representation and alternative kana representations of Okinawan sounds.
+
+These differences can prevent otherwise valid dictionary entries from matching the user's input.
+
+I investigated normalization and alternative reading representations while preserving the original spellings.
+
+The goal is to make the IME less dependent on a particular orthographic convention without eliminating meaningful phonological distinctions.
+
+### Notebook
+
+- [Reading comparison](notebooks/04_reading_comparison.ipynb)
+
 ## December 20, 2026 — Corpus collection
 
 ### Source
