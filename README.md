@@ -36,18 +36,32 @@ The current plan is to combine:
 - Normalization of alternative kana spellings
 - A statistical language model trained on Okinawan text
 - Viterbi decoding for segmentation and candidate selection
-
 ## Progress
 
 - [x] Obtain and extract OMOLO dictionary data
 - [x] Build a basic browser-based conversion prototype
-- [ ] Analyze grammatical and conjugation metadata
-- [ ] Implement reading normalization
-- [ ] Generate conjugated dictionary entries
+- [x] Analyze grammatical and conjugation metadata
+- [x] Implement initial verb conjugation generation
+- [ ] Expand alternative verb forms
+- [ ] Implement adjective conjugation
+- [ ] Normalize alternative kana spellings
 - [ ] Collect and process an Okinawan text corpus
 - [ ] Train a character n-gram language model
-- [ ] Implement contextual conversion
+- [ ] Implement contextual conversion using Viterbi decoding
 - [ ] Evaluate conversion accuracy
+
+### Dictionary Statistics
+
+| Source | Unique reading–writing pairs |
+|---|---:|
+| Original OMOLO dictionary | 14,317 |
+| Generated verb conjugations | 17,504 |
+| **Total** | **31,821** |
+
+### Notebooks
+
+- [01 — Dictionary Analysis](notebooks/01_dictionary_analysis.ipynb)
+- [02 — Verb Conjugation](notebooks/02_verb_conjugation.ipynb)
 
 ## Development Log
 
