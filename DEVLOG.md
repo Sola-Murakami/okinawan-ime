@@ -1,3 +1,34 @@
+## December 20, 2026 — Conjugation scoring experiments
+
+### Motivation
+
+Although the expanded dictionary contains grammatical metadata and thousands of generated conjugations, the baseline decoder does not explicitly favor grammatically derived candidates.
+
+I experimented with modifying the scoring function to give generated conjugations a configurable bonus.
+
+### Results
+
+| Configuration | Character error rate |
+|---|---:|
+| Original decoder | 19.0% |
+| Modified decoder, bonus 0 | 22.7% |
+| Modified decoder, bonus 2 | 22.4% |
+| Modified decoder, bonus 4 | 24.5% |
+
+The original decoder outperformed every tested bonus configuration.
+
+However, the modified decoder also changed the treatment of unobserved generated candidates, meaning this was not a controlled comparison of the conjugation bonus alone.
+
+### Conclusion
+
+Increasing the preference for generated conjugations did not improve upon the original baseline.
+
+Rather than continuing to introduce scoring adjustments, further development should investigate the underlying linguistic and statistical assumptions of the conversion algorithm.
+
+### Notebook
+
+- [Conjugation experiments](notebooks/07_conjugation_experiments.ipynb)
+
 ## December 20, 2026 — Sentence-level Viterbi conversion
 
 ### Conversion algorithm
