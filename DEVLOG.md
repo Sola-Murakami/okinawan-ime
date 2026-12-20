@@ -1,3 +1,17 @@
+## December 20, 2026 — Next steps
+
+The main priority is to fix how word frequencies are calculated. Words commonly used in the blog should generally be preferred over obscure dictionary entries, but the current implementation counts annotated kanji fragments rather than complete words.
+
+For verbs, frequency should be associated with the underlying verb and shared across its conjugations. Partial readings should remain available as fallbacks for words and conjugations not covered by the dictionary, but should not be preferred over complete, valid forms.
+
+I also want to reconsider the scoring system. Many of its current penalties and rewards were introduced to address individual problems, without sufficient consideration of how they interact. It would be better to start with a simpler system and introduce additional adjustments only when their purpose is clear.
+
+For now, I plan to retain the character-level language model. Given the limited amount of Okinawan training data, it may have advantages over a word- or morpheme-based model.
+
+Once the existing approach is working satisfactorily, I can experiment with incorporating grammatical information more explicitly and compare the results.
+
+The eventual goal is to release a browser-based Okinawan IME, similar to Google Input Tools.
+
 ## December 20, 2026 — Reassessing lexical representation
 
 ### Problem
