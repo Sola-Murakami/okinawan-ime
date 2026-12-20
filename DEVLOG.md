@@ -1,5 +1,56 @@
 # Development Log
 
+## December 20, 2026 — Verb conjugation
+
+### Dictionary analysis
+
+I analyzed the grammatical metadata contained in OMOLO's
+original JSON data. Of the 14,455 dictionary entries,
+1,919 were identified as likely verbs.
+
+The dictionary contains information about the negative
+and connective forms of verbs, allowing us to determine
+their conjugation patterns mechanically.
+
+I found 34 distinct suffix strings, although several
+appear to be formatting inconsistencies. The four most
+common patterns account for approximately 86% of verbs.
+
+### Conjugation generation
+
+I implemented a rule-based conjugation generator covering
+11 common conjugation patterns.
+
+For example, 書ちゅん (to write) generates forms including
+書かん, 書ちゃん, 書ちゅる, and 書ちゃびーん.
+
+| Metric | Result |
+|---|---:|
+| Original unique dictionary pairs | 14,317 |
+| Identified verbs | 1,919 |
+| Successfully processed verbs | 1,721 |
+| Verb coverage | 89.7% |
+| Unique generated pairs | 17,504 |
+| Expanded dictionary size | 31,821 |
+
+### Design considerations
+
+Since the purpose of this dictionary is to generate
+conversion candidates for an IME, I decided to prioritize
+coverage over precision at this stage.
+
+Incorrect candidates can potentially be penalized by a
+language model, whereas missing candidates cannot be
+selected at all.
+
+The accuracy of these generated conjugations remains
+to be evaluated against naturally occurring Okinawan text.
+
+### Notebooks
+
+- [Dictionary analysis](notebooks/01_dictionary_analysis.ipynb)
+- [Verb conjugation](notebooks/02_verb_conjugation.ipynb)
+
 ## December 19, 2026 — Initial prototype
 
 ### Dictionary
