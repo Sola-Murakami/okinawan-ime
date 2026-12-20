@@ -1,3 +1,54 @@
+## December 20, 2026 — Reassessing lexical representation
+
+### Problem
+
+Removing generated conjugations from the original decoder resulted in essentially unchanged character error rates of 19%. Given the importance of conjugation in Okinawan, I investigated why the decoder was not benefiting from this information.
+
+The main issue appears to originate in the corpus-derived candidate extraction and frequency assignment.
+
+For example, the annotation:
+
+    書（か）ちゃん
+
+currently produces the candidate:
+
+    か → 書
+
+rather than associating the observation with 書ちゃん and its underlying lemma, 書ちゅん.
+
+Since frequencies are assigned to exact reading–writing pairs, the decoder rewards the partial reading while penalizing the complete conjugation for being unobserved.
+
+Furthermore, because kana can pass through unchanged, the decoder can produce both valid and invalid conjugations without consulting the morphological dictionary. This effectively allows it to bypass the linguistic information generated earlier.
+
+### Proposed solution
+
+Frequency evidence should primarily be associated with lexical items rather than isolated orthographic fragments.
+
+For example, observations of 書ちゃん, 書かん, and 書ちゅる should contribute to the frequency of their shared lemma, 書ちゅん.
+
+Generated conjugations should inherit this lemma frequency. Initially, there is no need to estimate separate probabilities for individual conjugations.
+
+Partial readings such as `か → 書` should remain available as higher-cost fallback candidates, since the dictionary does not cover every possible conjugation or lexical item. However, they should not receive the same frequency reward as complete words.
+
+This requires matching corpus annotations against the morphological dictionary using their surrounding kana, rather than treating every annotated kanji span as an independent word. Ambiguous matches must also be handled without artificially inflating lemma frequencies.
+
+### Development direction
+
+For now, I intend to retain the character-level language model and Viterbi decoder.
+
+Character-level models are particularly useful for low-resource languages because they do not require a segmented corpus and can learn patterns involving unknown vocabulary.
+
+The immediate changes will therefore focus on:
+
+- Correcting lexical frequency assignment.
+- Prioritizing complete words and valid conjugations over orthographic fragments.
+- Preserving morphological metadata during candidate construction and decoding.
+- Evaluating these changes independently against the original 19% CER baseline.
+
+Explicit part-of-speech connection costs and morpheme-level language models remain promising extensions, but should be investigated after establishing a stronger character-based baseline.
+
+The objective is to ensure that the decoder meaningfully utilizes existing linguistic knowledge before introducing additional modeling complexity.
+
 ## December 20, 2026 — Conjugation scoring experiments
 
 ### Motivation
