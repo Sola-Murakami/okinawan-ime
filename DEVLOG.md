@@ -1,5 +1,40 @@
 # Development Log
 
+## December 20, 2026 — Corpus collection
+
+### Source
+
+To obtain naturally occurring Okinawan text, I selected the blog [あま歩っちくま歩っち](https://paipatirooma.seesaa.net/) by 比嘉清.
+
+The blog contains Okinawan prose, pronunciation annotations, Japanese translations, and vocabulary explanations. This makes it particularly useful for developing an Okinawan IME.
+
+### Collection pipeline
+
+I implemented a corpus collection pipeline that retrieves articles from the website's sitemap and extracts their contents.
+
+The pipeline preserves:
+
+- Article URL, title, and publication date
+- Original article text
+- Annotated Okinawan text
+- Plain Okinawan text with pronunciation annotations removed
+- Candidate Okinawan–Japanese translation pairs
+- Unmatched text and review flags
+
+The pipeline also identifies duplicate passages and supports incremental downloading through saved checkpoints.
+
+### Design considerations
+
+I retained the original article text alongside the processed text so that extraction errors can be investigated without downloading the articles again.
+
+The separation of Okinawan text, pronunciation annotations, and Japanese translations is heuristic, so potentially ambiguous passages are flagged for review.
+
+Training and evaluation data should be separated by article to reduce data leakage.
+
+### Notebook
+
+- [Corpus collection](notebooks/03_collect_corpus.ipynb)
+
 ## December 20, 2026 — Adjective conjugation and grammatical dictionary
 
 ### Adjective analysis
