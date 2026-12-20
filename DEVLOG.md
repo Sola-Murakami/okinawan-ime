@@ -1,5 +1,76 @@
 # Development Log
 
+## December 20, 2026 — Adjective conjugation and grammatical dictionary
+
+### Adjective analysis
+
+Following the expansion of verb conjugations, I examined the adjectives contained in OMOLO.
+
+I identified 342 adjective entries, distributed across the following endings:
+
+| Ending | Count |
+|---|---:|
+| さん | 263 |
+| しゃん | 78 |
+| さ●ん | 1 |
+
+Unlike verbs, which exhibit numerous conjugation patterns, almost all adjective entries belong to two principal ending patterns.
+
+### Adjective conjugation
+
+I implemented rule-based generation of adjective forms, including attributive, past, polite, adverbial, and negative forms.
+
+For example, 赤さん generates candidates including 赤さる, 赤さたん, 赤さいびーん, and 赤く.
+
+I also generated alternative さん forms for しゃん adjectives to accommodate potential variation in actual Okinawan writing.
+
+| Metric | Result |
+|---|---:|
+| Dictionary size before adjective expansion | 31,821 |
+| Generated adjective candidate records | 7,811 |
+| Net new unique reading–writing pairs | 7,809 |
+| Expanded dictionary size | 39,630 |
+
+The generated forms and variants remain to be evaluated against naturally occurring Okinawan text.
+
+### Grammatical dictionary
+
+Previously, the dictionary stored only the reading, written form, and Japanese gloss of each entry.
+
+However, this representation discards grammatical information that could be useful for conversion. I therefore created a unified candidate database that preserves morphological information from both the original dictionary and the conjugation generator.
+
+Each candidate now contains:
+
+- Reading
+- Written form
+- Lemma
+- Japanese gloss
+- Part of speech
+- Conjugation
+- Conjugation pattern
+- Source
+- Confidence category
+- Conversion cost
+
+This allows the conversion algorithm to distinguish between dictionary entries, generated conjugations, and alternative forms, while retaining multiple grammatical interpretations of the same written form.
+
+### Final dictionary statistics
+
+| Metric | Result |
+|---|---:|
+| Total candidate records | 39,966 |
+| Unique reading–writing pairs | 39,630 |
+| Unique readings | 37,137 |
+| Unique written forms | 38,168 |
+
+The dictionary now contains approximately 2.77 times as many unique reading–writing pairs as the original dictionary.
+
+### Next steps
+
+The next step is to evaluate how well this expanded dictionary covers naturally occurring Okinawan text.
+
+I also plan to investigate how grammatical metadata, word frequencies, and contextual information can be incorporated into the conversion algorithm, rather than treating every dictionary candidate equally.
+
 ## December 20, 2026 — Verb conjugation
 
 ### Dictionary analysis
