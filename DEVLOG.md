@@ -1,3 +1,42 @@
+## December 20, 2026 — Sentence-level Viterbi conversion
+
+### Conversion algorithm
+
+I implemented a sentence-level kana-to-kanji conversion algorithm using Viterbi decoding.
+
+The algorithm constructs a lattice of possible conversions, where each edge consumes a span of input kana and produces a candidate written form.
+
+The state consists of the current input position and the preceding two output characters, allowing the decoder to incorporate the character trigram language model while simultaneously determining segmentation and conversion.
+
+### Candidate scoring
+
+The scoring function combines:
+
+- Character-level language model probabilities
+- Corpus-derived candidate frequencies
+- Reading normalization penalties
+- Candidate-specific conversion costs
+- Penalties for single-character conversions
+- Output-length adjustments
+
+Unknown kana and punctuation can pass through unchanged.
+
+These scoring weights are preliminary heuristics rather than statistically learned parameters.
+
+### Evaluation
+
+I evaluated the decoder using fully annotated sentences extracted from held-out corpus articles.
+
+The baseline achieved a character error rate of 19.0% in the previously conducted evaluation.
+
+### Personal dictionary
+
+I also implemented support for custom reading–writing pairs with adjustable costs, allowing users to prioritize their preferred spellings without modifying the underlying model or affecting evaluation results.
+
+### Notebook
+
+- [Viterbi decoder](notebooks/06_viterbi.ipynb)
+
 # Development Log
 
 ## December 20, 2026 — Candidate extraction and language model training
