@@ -1,3 +1,21 @@
+## December 21, 2026 — First browser prototype
+
+The IME now runs in a browser using an embedded conversion
+model. I brought the dictionary, conjugation rules, corpus
+frequencies, and sentence decoder together into a single HTML
+interface.
+
+The interface supports kana input, conversion, segmentation
+inspection, and copying the resulting text.
+
+Experiments with conjugation-based frequency estimation helped
+identify the challenges of distinguishing lexical stems from
+grammatical endings in annotated text.
+
+This completes the first prototype. Future work will focus on
+understanding Okinawan morphology more deeply and improving
+segmentation and candidate ranking.
+
 ## December 20, 2026 — Next steps
 
 The main priority is to fix how word frequencies are calculated. Words commonly used in the blog should generally be preferred over obscure dictionary entries, but the current implementation counts annotated kanji fragments rather than complete words.
